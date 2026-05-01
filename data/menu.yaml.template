@@ -1,0 +1,12 @@
+# 메뉴 데이터 — 사용자가 채움
+# 이 파일은 facts.yaml에 위임되거나 단독으로 사용됨
+
+categories: []
+# - id: coffee
+#   name_ko: "커피"
+#   name_en: "Coffee"
+#   items:
+#     - id: americano
+#       name_ko: "아메리카노"
+#       price_hot: 0
+#       price_iced: 0

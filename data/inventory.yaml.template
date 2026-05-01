@@ -1,0 +1,11 @@
+# 재고 원장 — 사용자가 채움
+# inventory-planner 에이전트가 이 파일의 current_stock 갱신
+
+items: []
+# - id: bean_default
+#   name: "원두 (기본)"
+#   unit: "kg"
+#   current_stock: 0
+#   reorder_point: 0
+#   last_order_date: ""
+#   supplier: "<supplier-1>"

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" role="img" aria-label="Cafe Operation Harness — 카페 운영 자동화">
+  <defs>
+    <linearGradient id="bg-cafe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="cup-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <radialGradient id="steam" cx="50%" cy="0%" r="50%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-cafe">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1280" height="480" fill="url(#bg-cafe)"/>
+
+  <!-- 우측 — 커피잔 + 차트 -->
+  <g transform="translate(820 80)" filter="url(#glow-cafe)">
+    <!-- 김 (steam) -->
+    <ellipse cx="180" cy="30" rx="60" ry="25" fill="url(#steam)"/>
+    <ellipse cx="200" cy="55" rx="50" ry="20" fill="url(#steam)" opacity="0.7"/>
+    <ellipse cx="160" cy="55" rx="45" ry="18" fill="url(#steam)" opacity="0.6"/>
+
+    <!-- 커피잔 본체 -->
+    <ellipse cx="180" cy="100" rx="100" ry="20" fill="#7c2d12"/>
+    <path d="M 80,100 Q 80,260 180,260 Q 280,260 280,100" fill="url(#cup-grad)" stroke="#92400e" stroke-width="3"/>
+    <ellipse cx="180" cy="100" rx="98" ry="18" fill="#451a03"/>
+    <ellipse cx="180" cy="100" rx="92" ry="14" fill="#7c2d12"/>
+
+    <!-- 손잡이 -->
+    <path d="M 280,140 Q 340,140 340,200 Q 340,240 280,240" fill="none" stroke="#92400e" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- 받침 -->
+    <ellipse cx="180" cy="285" rx="135" ry="15" fill="#92400e"/>
+    <ellipse cx="180" cy="282" rx="130" ry="12" fill="#a16207"/>
+  </g>
+
+  <!-- 우하단 — 매출 차트 -->
+  <g transform="translate(810 320)" filter="url(#glow-cafe)">
+    <rect width="380" height="80" rx="6" fill="#1c1917" stroke="#fde68a" stroke-width="1"/>
+    <text x="14" y="22" fill="#fde68a" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700">📊 SSOT — facts.yaml</text>
+    <!-- 막대 그래프 -->
+    <g fill="#fbbf24">
+      <rect x="14" y="36" width="22" height="32"/>
+      <rect x="42" y="42" width="22" height="26"/>
+      <rect x="70" y="32" width="22" height="36"/>
+      <rect x="98" y="44" width="22" height="24"/>
+      <rect x="126" y="28" width="22" height="40"/>
+      <rect x="154" y="38" width="22" height="30"/>
+      <rect x="182" y="22" width="22" height="46"/>
+    </g>
+    <!-- 추세선 -->
+    <polyline points="25,52 53,55 81,50 109,57 137,46 165,53 193,40 221,42 249,38 277,35"
+      fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+    <!-- 구간 라벨 -->
+    <g fill="#a8a29e" font-family="Inter, system-ui, sans-serif" font-size="9">
+      <text x="240" y="50">📈 +12%</text>
+      <text x="240" y="64">주간</text>
+    </g>
+  </g>
+
+  <!-- 좌측 메인 -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <text x="80" y="160" fill="#fbbf24" font-size="22" font-weight="600" letter-spacing="2">CAFE OPERATION</text>
+    <text x="80" y="220" fill="#ffffff" font-size="56" font-weight="800">소규모 카페</text>
+    <text x="80" y="272" fill="#ffffff" font-size="56" font-weight="800">운영 자동화</text>
+    <text x="80" y="318" fill="#fde68a" font-size="20">일일 정산 · 재고 발주 · 주간 리포트 · 포스터</text>
+    <text x="80" y="346" fill="#fde68a" font-size="20">SSOT (facts.yaml) → 모든 산출물 자동 재생성</text>
+
+    <!-- 배지 -->
+    <rect x="80" y="380" width="118" height="28" rx="14" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-width="1"/>
+    <text x="139" y="399" fill="#fbbf24" font-size="13" text-anchor="middle" font-weight="600">5 에이전트</text>
+    <rect x="208" y="380" width="92" height="28" rx="14" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-width="1"/>
+    <text x="254" y="399" fill="#fbbf24" font-size="13" text-anchor="middle" font-weight="600">5 스킬</text>
+    <rect x="310" y="380" width="100" height="28" rx="14" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-width="1"/>
+    <text x="360" y="399" fill="#fbbf24" font-size="13" text-anchor="middle" font-weight="600">POS 어댑터</text>
+    <rect x="420" y="380" width="80" height="28" rx="14" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="1"/>
+    <text x="460" y="399" fill="#34d399" font-size="13" text-anchor="middle" font-weight="600">MIT</text>
+  </g>
+</svg>

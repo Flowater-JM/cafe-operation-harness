@@ -1,0 +1,122 @@
+# cafe-operation-harness — 변수 매트릭스
+# 변수를 채워서 자기 환경에 맞게 설정하세요
+
+meta:
+  package_name: cafe-operation-harness
+  package_version: 0.1.0
+  source_harness: "anonymized — derived from a single-user Claude Code harness"
+  generalized_at: ""
+  generalized_by: "harness-genericizer"
+
+# ──────────────────────────────────────────────────────────
+# 1. 카페 정보 (필수)
+# ──────────────────────────────────────────────────────────
+cafe:
+  CAFE_NAME:
+    value: ""              # 예: "까페달" / "Roastery 22"
+    description: "공식 상호명 (영수증·포스터에 그대로 박힘)"
+    required: true
+
+  CAFE_DISPLAY_NAME:
+    value: ""              # 예: "cafe 달"
+    description: "표시용 이름 (소문자·로고풍)"
+
+  CAFE_LOCATION:
+    value: ""              # 예: "서울 종로구 ..."
+    required: true
+
+  CAFE_PHONE:
+    value: ""
+    required: false
+
+  MAP_SERVICE_URL:
+    value: ""              # 예: "https://maps.google.com/..." 또는 네이버/카카오 URL
+    required: false
+
+# ──────────────────────────────────────────────────────────
+# 2. 운영자 — 친밀한 맥락은 변수화
+# ──────────────────────────────────────────────────────────
+owners:
+  OWNER_PRIMARY:
+    value: ""              # 예: "사장님" / "Manager" / "Owner A"
+    description: "주 운영자 호칭 (보고서 톤에 사용)"
+    required: true
+
+  OWNER_SECONDARY:
+    value: ""              # 예: "매니저" / "Owner B" / "Staff Lead"
+    description: "보조 운영자 호칭"
+    required: false
+
+  OWNER_NAMES:
+    value: ""              # 자동 합성: `<owner-A·owner-B>`
+    description: "복수 호칭 (자동 합성됨)"
+
+# ──────────────────────────────────────────────────────────
+# 3. 외부 인프라 (배포·POS·공급사)
+# ──────────────────────────────────────────────────────────
+infrastructure:
+  DASHBOARD_URL:
+    value: ""              # 예: "your-cafe.netlify.app"
+    description: "공식 대시보드 도메인 (운영자가 북마크한 주소)"
+    required: true
+
+  NETLIFY_SITE_ID:
+    value: ""              # Netlify 사용 시 필수
+    description: "(선택) Netlify siteId — 배포 가드 자동 검증용"
+    required: false
+
+  POS_SYSTEM:
+    value: "manual"         # manual | toss | square | clover | ...
+    description: "POS 시스템 종류 (sales.json 파서 선택)"
+
+# ──────────────────────────────────────────────────────────
+# 4. 도메인 어휘
+# ──────────────────────────────────────────────────────────
+vocabulary:
+  CAFE_TERM: "카페"
+  REPORT_TERM: "리포트"
+
+# ──────────────────────────────────────────────────────────
+# 5. Locale
+# ──────────────────────────────────────────────────────────
+locale:
+  COUNTRY_CODE: "kr"        # kr | en | ja | ...
+  LANGUAGE: "ko"
+  CURRENCY: "KRW"            # KRW | USD | JPY | EUR
+
+# ──────────────────────────────────────────────────────────
+# 치환 규칙
+# ──────────────────────────────────────────────────────────
+_substitution_rules:
+  - pattern: "{{CAFE_NAME}}"
+    source: cafe.CAFE_NAME.value
+  - pattern: "{{CAFE_DISPLAY_NAME}}"
+    source: cafe.CAFE_DISPLAY_NAME.value
+  - pattern: "{{CAFE_LOCATION}}"
+    source: cafe.CAFE_LOCATION.value
+  - pattern: "{{CAFE_PHONE}}"
+    source: cafe.CAFE_PHONE.value
+  - pattern: "{{MAP_SERVICE_URL}}"
+    source: cafe.MAP_SERVICE_URL.value
+  - pattern: "{{OWNER_PRIMARY}}"
+    source: owners.OWNER_PRIMARY.value
+  - pattern: "{{OWNER_SECONDARY}}"
+    source: owners.OWNER_SECONDARY.value
+  - pattern: "{{OWNER_NAMES}}"
+    source: owners.OWNER_NAMES.value
+  - pattern: "{{DASHBOARD_URL}}"
+    source: infrastructure.DASHBOARD_URL.value
+  - pattern: "{{NETLIFY_SITE_ID}}"
+    source: infrastructure.NETLIFY_SITE_ID.value
+  - pattern: "{{POS_SYSTEM}}"
+    source: infrastructure.POS_SYSTEM.value
+  - pattern: "{{CAFE_TERM}}"
+    source: vocabulary.CAFE_TERM
+  - pattern: "{{REPORT_TERM}}"
+    source: vocabulary.REPORT_TERM
+  - pattern: "{{COUNTRY_CODE}}"
+    source: locale.COUNTRY_CODE
+  - pattern: "{{LANGUAGE}}"
+    source: locale.LANGUAGE
+  - pattern: "{{CURRENCY}}"
+    source: locale.CURRENCY

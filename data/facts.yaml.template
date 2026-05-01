@@ -1,0 +1,48 @@
+# 카페 단일 팩트 소스 (Single Source of Truth)
+# 이 파일은 영업·메뉴·가격·시그니처 등 "현재 확정된 사실"의 유일한 기준.
+# 변경 시 의존 산출물(포스터·리포트·대시보드)이 자동 재생성된다.
+#
+# install.sh가 이 .template를 facts.yaml로 복사한다. 사용자가 직접 채워야 함.
+
+meta:
+  version: "1.0"
+  last_updated: "{{TODAY}}"
+  source_of_truth: true
+  consumers:
+    - "dashboard/_split.py, assets/app.js"
+    - ".claude/agents/*.md"
+    - ".claude/skills/cafe-*/SKILL.md"
+    - "designs/poster/*"
+    - "reports/yoy_*"
+
+cafe:
+  official_name: "{{CAFE_NAME}}"
+  display_name: "{{CAFE_DISPLAY_NAME}}"
+  category: ""             # 예: "카페, 디저트" / "Coffee, Bakery"
+  location: "{{CAFE_LOCATION}}"
+  phone: "{{CAFE_PHONE}}"
+  map_url: "{{MAP_SERVICE_URL}}"
+  owners:
+    - role: "대표"
+      name: "{{OWNER_PRIMARY}}"
+    - role: "공동운영"
+      name: "{{OWNER_SECONDARY}}"
+
+# 영업시간 (사용자 입력)
+hours:
+  weekday: ""              # 예: "08:00 - 21:00"
+  weekend: ""
+  closed_days: []          # 예: ["일요일"]
+
+# 시그니처 메뉴 (사용자 입력)
+signature_menu: []
+# - name: ""
+#   price: 0
+#   description: ""
+
+# 타겟 고객 (사용자 입력)
+target_customer: ""
+
+# 통화·locale
+currency: "{{CURRENCY}}"
+locale: "{{LANGUAGE}}-{{COUNTRY_CODE}}"

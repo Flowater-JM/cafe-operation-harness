@@ -1,0 +1,34 @@
+# 실데이터 — 절대 커밋 금지 (영업 데이터·개인정보 포함)
+data/facts.yaml
+data/menu.yaml
+data/inventory.yaml
+data/purchases/
+data/sales/
+data/pos_screenshots/
+data/purchase_invoices/
+data/toss_sales/
+
+# 발행한 산출물
+reports/*.html
+reports/*.md
+reports/*.pdf
+designs/
+
+# 대시보드 빌드
+dashboard/data/
+dashboard/_build/
+
+# 사용자 환경
+.env
+.install_backup_*
+variables.local.yaml
+
+# 시스템
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/
+
+# .template만 커밋
+!data/*.template
+!data/_*.md
